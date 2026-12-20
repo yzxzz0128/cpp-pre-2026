@@ -1,0 +1,15 @@
+# 课程资料与提交拆分包（不进入最终仓库）
+作业要求/
+提交拆分/
+_build_repo/
+
+# 编译产物
+build/
+*.exe
+*.o
+*.obj
+*.stackdump
+
+# IDE
+.vs/
+.vscode/
