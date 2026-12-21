@@ -124,10 +124,27 @@ bool loadFromFile(Equipment*& head, const std::string& path, std::string& err) {
     return true;
 }
 
-// 将链表中的全部器材保存到文件（后续提交实现）
+// 将链表中的全部器材保存到文件，格式与加载格式一致
 bool saveToFile(Equipment* head, const std::string& path, std::string& err) {
-    (void)head;
-    (void)path;
-    err = "文件保存功能将在后续提交中实现。";
-    return false;
+    err.clear();
+    std::ofstream out(path, std::ios::trunc);
+    if (!out) {
+        err = "无法写入数据文件：" + path;
+        return false;
+    }
+    out << std::fixed << std::setprecision(2);
+    for (Equipment* p = head; p != nullptr; p = p->next) {
+        out << p->id << '|'
+            << p->name << '|'
+            << p->category << '|'
+            << p->price << '|'
+            << p->status << '|'
+            << p->borrower << '|'
+            << p->borrowDate << '\n';
+    }
+    if (!out) {
+        err = "写入数据文件时发生错误：" + path;
+        return false;
+    }
+    return true;
 }
