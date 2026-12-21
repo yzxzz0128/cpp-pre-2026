@@ -94,8 +94,29 @@ void modifyItem(Equipment* head) {
     }
 }
 
-// 删除功能（后续提交实现）
+// 删除器材：按编号查找并确认后删除
 void deleteItem(Equipment*& head) {
-    (void)head;
-    std::cout << "删除功能将在后续提交中实现。\n";
+    std::cout << "\n----- 删除器材 -----\n";
+    std::string id = trim(readLine("请输入要删除的器材编号（输入 0 取消）: "));
+    if (id == "0") {
+        return;
+    }
+    Equipment* p = findById(head, id);
+    if (p == nullptr) {
+        std::cout << "未找到编号为 " << id << " 的器材。\n";
+        return;
+    }
+    std::cout << "待删除信息：\n";
+    printTableHeader();
+    printItemRow(p);
+    std::string answer = readLine("确认删除? [y/N]: ");
+    if (answer.empty() || (answer[0] != 'y' && answer[0] != 'Y')) {
+        std::cout << "已取消删除。\n";
+        return;
+    }
+    if (removeById(head, id)) {
+        std::cout << "删除成功。\n";
+    } else {
+        std::cout << "删除失败：未找到该器材。\n";
+    }
 }
