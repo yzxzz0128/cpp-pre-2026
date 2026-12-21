@@ -58,10 +58,40 @@ void addItem(Equipment*& head) {
     printItemRow(node);
 }
 
-// 修改功能（后续提交实现）
+// 修改器材：按编号查找后修改名称、类别或价格；编号不可修改
 void modifyItem(Equipment* head) {
-    (void)head;
-    std::cout << "修改功能将在后续提交中实现。\n";
+    std::cout << "\n----- 修改器材 -----\n";
+    std::string id = trim(readLine("请输入要修改的器材编号（输入 0 取消）: "));
+    if (id == "0") {
+        return;
+    }
+    Equipment* p = findById(head, id);
+    if (p == nullptr) {
+        std::cout << "未找到编号为 " << id << " 的器材。\n";
+        return;
+    }
+    std::cout << "当前信息：\n";
+    printTableHeader();
+    printItemRow(p);
+
+    while (true) {
+        std::cout << "\n1. 修改名称\n2. 修改类别\n3. 修改价格\n0. 返回\n";
+        int choice = readInt("请选择要修改的字段 (0-3): ", 0, 3);
+        if (choice == 0) {
+            return;
+        }
+        if (choice == 1) {
+            p->name = readRequired("新名称: ");
+            std::cout << "修改成功。\n";
+        } else if (choice == 2) {
+            p->category = readRequired("新类别: ");
+            std::cout << "修改成功。\n";
+        } else {
+            p->price = readDouble("新价格（元）: ", 0.0);
+            std::cout << "修改成功。\n";
+        }
+        printItemRow(p);
+    }
 }
 
 // 删除功能（后续提交实现）
