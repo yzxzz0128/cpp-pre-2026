@@ -50,8 +50,39 @@ void borrowItem(Equipment* head) {
     printItemRow(p);
 }
 
-// 归还功能（后续提交实现）
+// 归还登记：检查状态，清空借用人、借出日期并恢复为在库
 void returnItem(Equipment* head) {
-    (void)head;
-    std::cout << "归还功能将在后续提交中实现。\n";
+    std::cout << "\n----- 归还登记 -----\n";
+    std::string id = trim(readLine("请输入要归还的器材编号（输入 0 取消）: "));
+    if (id == "0") {
+        return;
+    }
+    Equipment* p = findById(head, id);
+    if (p == nullptr) {
+        std::cout << "未找到编号为 " << id << " 的器材。\n";
+        return;
+    }
+    if (p->status == 0) {
+        std::cout << "该器材未借出，无需归还。\n";
+        printTableHeader();
+        printItemRow(p);
+        return;
+    }
+
+    int days = daysSince(p->borrowDate);
+    std::cout << "借用人：" << p->borrower << "，借出日期：" << p->borrowDate;
+    if (days > 30) {
+        std::cout << "，已逾期 " << (days - 30) << " 天。\n";
+    } else if (days >= 0) {
+        std::cout << "，借出 " << days << " 天。\n";
+    } else {
+        std::cout << "。\n";
+    }
+
+    p->status = 0;
+    p->borrower.clear();
+    p->borrowDate.clear();
+    std::cout << "归还成功。\n";
+    printTableHeader();
+    printItemRow(p);
 }
