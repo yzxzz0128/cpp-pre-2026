@@ -15,6 +15,11 @@ int main() {
     // 启动时由用户选择数据文件：直接回车使用默认路径
     while (true) {
         path = trim(readLine("请输入数据文件路径（直接回车使用 data/equipment.txt）: "));
+        if (std::cin.eof()) {
+            freeList(head);
+            std::cout << "\n输入结束，退出系统。\n";
+            return 0;
+        }
         if (path.empty()) {
             path = "data/equipment.txt";
         }
@@ -26,7 +31,13 @@ int main() {
             break;
         }
         std::cout << "加载失败：" << err << "\n";
+        freeList(head);
         std::string choice = trim(readLine("重新输入 [R] / 以空表启动 [E] / 退出 [Q]: "));
+        if (std::cin.eof()) {
+            freeList(head);
+            std::cout << "\n输入结束，退出系统。\n";
+            return 0;
+        }
         char c = choice.empty() ? 'R'
                                 : static_cast<char>(std::toupper(
                                       static_cast<unsigned char>(choice[0])));
