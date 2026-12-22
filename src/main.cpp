@@ -35,6 +35,7 @@ int main() {
             break;
         }
         if (c == 'Q') {
+            freeList(head);
             std::cout << "已退出系统。\n";
             return 0;
         }
@@ -79,10 +80,19 @@ int main() {
                     std::cout << "保存失败：" << saveErr << "\n";
                 }
                 break;
-            case 0:
+            case 0: {
+                std::string answer = trim(readLine("退出前是否保存修改? [Y/n]: "));
+                if (answer.empty() || answer[0] == 'y' || answer[0] == 'Y') {
+                    if (saveToFile(head, path, saveErr)) {
+                        std::cout << "保存成功：" << path << "\n";
+                    } else {
+                        std::cout << "保存失败：" << saveErr << "\n";
+                    }
+                }
                 freeList(head);
                 std::cout << "已退出系统。\n";
                 return 0;
+            }
             default:
                 break;
         }
