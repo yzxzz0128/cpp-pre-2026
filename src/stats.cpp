@@ -65,8 +65,25 @@ void statsMenu(Equipment* head) {
     std::cout << "==============================\n";
 }
 
-// 逾期提醒功能（后续提交实现）
+// 逾期提醒：输出借出超过 30 天的器材与超期天数
 void overdueMenu(Equipment* head) {
-    (void)head;
-    std::cout << "逾期提醒功能将在后续提交中实现。\n";
+    std::cout << "\n----- 逾期未还提醒（借出超过 30 天）-----\n";
+    bool found = false;
+    for (Equipment* p = head; p != nullptr; p = p->next) {
+        if (p->status != 1) {
+            continue;
+        }
+        int days = daysSince(p->borrowDate);
+        if (days > 30) {
+            if (!found) {
+                printTableHeader();
+                found = true;
+            }
+            printItemRow(p);
+            std::cout << "       已逾期 " << (days - 30) << " 天\n";
+        }
+    }
+    if (!found) {
+        std::cout << "未找到逾期未还的器材。\n";
+    }
 }
