@@ -1,0 +1,7 @@
+tests\data_edge.txt
+6
+E004
+测试人
+
+0
+n

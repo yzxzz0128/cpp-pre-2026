@@ -1,0 +1,12 @@
+tests\data_edge.txt
+2
+E001
+E022
+
+新器材
+实验仪器
+abc
+100
+
+0
+n
